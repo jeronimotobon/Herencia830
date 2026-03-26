@@ -8,24 +8,48 @@ package controlador;
  *
  * @author jeron
  */
+import modelo.Empleado;
+import modelo.Gerente;
+import java.util.ArrayList;
+
 public class NominaController {
-    //atributos
-    protected String nombre;
-    protected double salarioBase;
 
-    public NominaController(String nombre, double salarioBase) {
-        this.nombre = nombre;
-        this.salarioBase = salarioBase;
-    }
-    
-    //metodo sera polimorfico
-    
-    public double calcularPago(){
-    return salarioBase;
+    private ArrayList<Empleado> listaEmpleados;
+    //crear atributos
+
+    public NominaController() {
+        this.listaEmpleados = new ArrayList<>();
+
     }
 
-    public String getNombre() {
-        return nombre;
+    //registro de empleados
+    public void registrarEmpleados(Empleado e) {
+        listaEmpleados.add(e);//se registra la lista de empleados 
+
     }
-    
+    //sobrecarga
+
+    public Empleado buscar(String nombre) {
+        for (Empleado e : listaEmpleados) {
+            if (e.getNombre().equalsIgnoreCase(nombre)) {
+                return e;
+            }
+
+        }
+        return null;
+
+    }
+    //sobrecarga: buscar por la posicion de la lista:
+
+    public Empleado buscar(int indice) {
+        if (indice >= 0 && indice < listaEmpleados.size()) {
+            return listaEmpleados.get(indice);
+        }
+        return null;
+    }
+
+    public ArrayList<Empleado> obtenerLista() {
+        return listaEmpleados;
+    }
+
 }
